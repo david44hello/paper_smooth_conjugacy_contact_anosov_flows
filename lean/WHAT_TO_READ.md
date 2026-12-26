@@ -25,22 +25,22 @@ Both depend only on Lean's three standard axioms (`propext`, `Classical.choice`,
 
 The eight hypotheses are the definitions `StableManifoldTheorem`, `ClosingLemma`, `SymplecticFiniteJetTheorem`, `JourneTheorem`, `AnosovGeodesicFlow`, `MarkedOrbitEquivalence`, `AnosovTransitivity` and `LivsicTheorem`. Each comment names the source. The first four are used for Theorem 1.1, and the paper cites these four. It also recalls arguments for three of the eight: for the finite-jet theorem (in the proof of Lemma 2.1), for the continuous dependence of the plaques in each finite order (Section 5.1), and for the equivariant marked orbit equivalence (in the proof of Corollary 6.1). Lean takes these three from the literature.
 
-The normal form of the return map, Lemma 2.1, is a step of the paper. Lean proves it from the finite-jet theorem (`ContactRigidity.exists_normal_form`).
+The normal form of the return map, Lemma 2.1, is a step of the paper. Lean proves a version with a balanced generating function from the finite-jet theorem (`ContactRigidity.exists_normal_form`).
 
 ## How the proof goes
 
-1. **Near a periodic point.** The flow is a translation in a strict Darboux chart, and the return map is a hyperbolic symplectic germ. It is brought to a balanced normal form of prescribed finite regularity (`exists_normal_form`, Lemma 2.1). Stable and unstable plaques become graphs of gradients of potentials.
-2. **Times and stationary values.** The time from an unstable plaque to a stable plaque along a long orbit has an expansion in exponentials with polynomial coefficients. Equal times on both sides for all large iterates give equal stationary values of the two potentials, which are normalized to vanish at zero (`sameStat_of_linked`, Lemma 3.1).
-3. **Algebra.** The coefficient of the stationary value at one weight is computed in `coeff_critValue_eq` (Lemma 4.2). Balanced changes of coordinates keep the stationary value (`exists_balanced_change_linPart`, Lemma 4.4). An induction over the weights shows that the conjugacy is a polynomial map between the axes (`exists_polynomial_axis_map`). So it is smooth on the plaques of periodic points (`contMDiffAt_plaque_of_periodic`, Proposition 4.1, near the point).
-4. **Uniform bounds.** Contraction and interpolation bound each derivative on the plaques of periodic points by a constant that does not depend on the point (`exists_time_uniform_bound`, Section 5.2). Periodic points are dense, so the bounds hold on all plaques. Journé's lemma uses these uniform bounds and gives smoothness, and the contact form is recovered from the flow and the splitting (`form_eq_of_contMDiff`).
+1. **Near a periodic point.** The flow is a translation in a strict Darboux chart, and the return map is a hyperbolic symplectic germ. It is brought to a balanced normal form of prescribed finite regularity (`exists_normal_form`, Lemma 2.1). Stable and unstable plaques centred near zero on the opposite axis have gradient graphs of order m when the coordinate regularity is at least m + 2.
+2. **Times and stationary values.** The time from an unstable plaque to a stable plaque along a long orbit has an expansion in exponentials with polynomial coefficients. For sufficiently high jets, suppose that for each positive endpoint tolerance, all sufficiently large iterates admit a common linking time in the prescribed small ball. Then the stationary values agree through the prescribed weight (`sameStat_of_linked`, Lemma 3.1).
+3. **Algebra.** The coefficient of the stationary value at one weight is computed in `coeff_critValue_eq` (Lemma 4.2). Balanced changes of coordinates preserve stationary values when each nonzero monomial of the generating function has degree at least two in the first group (`exists_balanced_change_linPart`, Lemma 4.4). With the potentials normalized to vanish at zero, the cutoff covering both sets of variable weights and all four families of linear coefficients filling neighbourhoods of zero, induction gives the polynomial axis map (`exists_polynomial_axis_map`). This yields each finite order of smoothness at the centre of a periodic stable plaque (`contMDiffAt_plaque_of_periodic`, part of Proposition 4.1).
+4. **Uniform bounds.** For k ≥ 1 with Lam < k·lam and sufficiently large time, the normalized finite cycles have a uniform order-k derivative bound given the initial finite bounds and the contraction, growth and composition estimates. The proof applies `exists_time_uniform_bound` in Section 5.2 to obtain bounds independent of the periodic point. Periodic points are dense, so the bounds hold on all plaques. Journé's lemma uses these uniform bounds and gives smoothness, and the contact form is recovered from the flow and the splitting (`form_eq_of_contMDiff`).
 5. **Marked lengths.** The orbit equivalence changes time by a cocycle, the excess time. It vanishes at the periods of closed orbits, because the marked lengths agree. By Livšic's theorem it is a coboundary, and moving along the orbits gives an equivariant conjugacy with the same time (`exists_lift_conjugacy`). Theorem 1.1 makes it smooth. It induces the map on oriented geodesics (`GeodesicSpace.exists_induced_diffeomorph`), and the volumes agree (`volume_eq_of_mpullback`).
 
 ## Where Lean takes another route
 
-- **Normal form.** The paper writes the return map as a linear map followed by the flow of a Hamiltonian. Lean uses a generating function whose monomials have equal weight in both groups of variables. The changes of coordinates in Section 4 are given by generating functions as well.
+- **Normal form.** The paper writes the return map as a linear map followed by the flow of a Hamiltonian. Lean uses a generating function whose monomials have equal weight in both groups of variables. The exact complex resonance condition of Lemma 2.1 is outside Lean. The changes of coordinates in Section 4 are given by generating functions as well.
 - **Lemma 3.1.** The paper solves a boundary value problem on a long interval and evaluates the coefficient polynomials at zero. Lean follows the potentials of the plaques along the orbit. In balanced coordinates their coefficients are exponential polynomials with unit frequencies, and the value at the start is the stationary value.
 - **Uniform bounds.** The paper argues by contradiction along a sequence of orbits. Lean gets the bound directly from one inequality, with a time between a fixed number and its double that is commensurable with the period.
-- **Regularity along plaques.** Lean measures the conjugacy in charts of the target manifold and does not use plaque coordinates there.
+- **Regularity along plaques.** The uniform derivative estimates use ambient target charts. The local proof at a periodic point also uses target plaque parametrizations.
 - **End points.** The paper uses an equivariant map between the universal covers and the boundary at infinity. Lean describes the map on pairs of end points by bounded distance of orbit points, as explained above.
 - **Volume.** The paper integrates the contact volume over the unit tangent bundle. Lean extends the contact diffeomorphism to the nonzero covectors as a symplectic diffeomorphism and compares the Liouville measures of the punctured unit disc bundles.
 
@@ -62,7 +62,7 @@ Definitions:
 - [ContactRigidity/Defs/Anosov.lean](ContactRigidity/Defs/Anosov.lean): the Reeb flow is smooth.
 - [ContactRigidity/Defs/Basic.lean](ContactRigidity/Defs/Basic.lean): definitions for the two main theorems.
 - [ContactRigidity/Defs/Plaques.lean](ContactRigidity/Defs/Plaques.lean): plaques of the strong stable foliation.
-- [ContactRigidity/Defs/System.lean](ContactRigidity/Defs/System.lean): contact Anosov flows as one object, reversal of time, plaques.
+- [ContactRigidity/Defs/System.lean](ContactRigidity/Defs/System.lean): contact Anosov flows, time reversal and the invariant splitting.
 
 Algebra of stationary values:
 
@@ -74,11 +74,11 @@ Algebra of stationary values:
 - [ContactRigidity/Algebra/AxisShear.lean](ContactRigidity/Algebra/AxisShear.lean): the nonlinear changes at one weight.
 - [ContactRigidity/Algebra/AxisStep.lean](ContactRigidity/Algebra/AxisStep.lean): the step at one weight.
 - [ContactRigidity/Algebra/AxisSubst.lean](ContactRigidity/Algebra/AxisSubst.lean): partial evaluation of polynomials in two copies of the variables.
-- [ContactRigidity/Algebra/AxisWeight.lean](ContactRigidity/Algebra/AxisWeight.lean): weights of monomials, parts of a polynomial, and the comparison at one weight.
-- [ContactRigidity/Algebra/Balanced.lean](ContactRigidity/Algebra/Balanced.lean): balanced changes of coordinates and the comparison at one weight.
-- [ContactRigidity/Algebra/BalancedLin.lean](ContactRigidity/Algebra/BalancedLin.lean): balanced changes of coordinates, with their effect on the linear coefficients.
+- [ContactRigidity/Algebra/AxisWeight.lean](ContactRigidity/Algebra/AxisWeight.lean): monomial weights, cuts of a polynomial and reindexing.
+- [ContactRigidity/Algebra/Balanced.lean](ContactRigidity/Algebra/Balanced.lean): monomial weights, balanced polynomials and partial evaluations.
+- [ContactRigidity/Algebra/BalancedLin.lean](ContactRigidity/Algebra/BalancedLin.lean): balanced changes of coordinates and preservation of stationary values.
 - [ContactRigidity/Algebra/BalancedLinAux.lean](ContactRigidity/Algebra/BalancedLinAux.lean): substitution in two groups of variables and filtrations by weight.
-- [ContactRigidity/Algebra/BalancedLinChange.lean](ContactRigidity/Algebra/BalancedLinChange.lean): the balanced change of coordinates.
+- [ContactRigidity/Algebra/BalancedLinChange.lean](ContactRigidity/Algebra/BalancedLinChange.lean): balanced changes of coordinates and formulas for their linear coefficients.
 - [ContactRigidity/Algebra/Filtration.lean](ContactRigidity/Algebra/Filtration.lean): leading coefficients in the ring of formal times.
 - [ContactRigidity/Algebra/OneWeight.lean](ContactRigidity/Algebra/OneWeight.lean): the stationary value at one weight.
 - [ContactRigidity/Algebra/Stat.lean](ContactRigidity/Algebra/Stat.lean): stationary values in a ring of formal times.
@@ -87,19 +87,19 @@ Bounds and limits:
 
 - [ContactRigidity/Analysis/BddDeriv.lean](ContactRigidity/Analysis/BddDeriv.lean): maps with bounded derivatives.
 - [ContactRigidity/Analysis/BddLimit.lean](ContactRigidity/Analysis/BddLimit.lean): limits of maps with bounded derivatives.
-- [ContactRigidity/Analysis/UniformBound.lean](ContactRigidity/Analysis/UniformBound.lean): derivative bounds along a finite cycle of plaques.
+- [ContactRigidity/Analysis/UniformBound.lean](ContactRigidity/Analysis/UniformBound.lean): For k ≥ 1 with Lam < k·lam and sufficiently large time, the normalized finite cycles have a uniform order-k derivative bound given the initial finite bounds and the contraction, growth and composition estimates.
 - [ContactRigidity/Analysis/UnitSeq.lean](ContactRigidity/Analysis/UnitSeq.lean): exponential polynomials with unit frequencies.
 
 Near a periodic point:
 
-- [ContactRigidity/Local/AsymClose.lean](ContactRigidity/Local/AsymClose.lean): points with asymptotic orbits, and the plaques as graphs of potentials.
+- [ContactRigidity/Local/AsymClose.lean](ContactRigidity/Local/AsymClose.lean): asymptotic orbits and the local gradient graphs under the centre and regularity conditions above.
 - [ContactRigidity/Local/BoundaryValue.lean](ContactRigidity/Local/BoundaryValue.lean): a boundary value problem on a long interval.
 - [ContactRigidity/Local/Bounds.lean](ContactRigidity/Local/Bounds.lean): estimates for polynomials on balls.
 - [ContactRigidity/Local/Chain.lean](ContactRigidity/Local/Chain.lean): potentials along an orbit.
 - [ContactRigidity/Local/Cohomological.lean](ContactRigidity/Local/Cohomological.lean): the linearized conjugacy equation on polynomials.
 - [ContactRigidity/Local/ContactLift.lean](ContactRigidity/Local/ContactLift.lean): the lift of a symplectic germ to the contact chart.
 - [ContactRigidity/Local/Decay.lean](ContactRigidity/Local/Decay.lean): exponential decay along an orbit that stays near the fixed point.
-- [ContactRigidity/Local/Expansion.lean](ContactRigidity/Local/Expansion.lean): the expansion of the linking times.
+- [ContactRigidity/Local/Expansion.lean](ContactRigidity/Local/Expansion.lean): estimates and evaluation lemmas for the linking-time expansion.
 - [ContactRigidity/Local/GeneratingGerm.lean](ContactRigidity/Local/GeneratingGerm.lean): symplectic germs from generating functions.
 - [ContactRigidity/Local/GermAsymptotics.lean](ContactRigidity/Local/GermAsymptotics.lean): orders of vanishing of germs and of polynomials.
 - [ContactRigidity/Local/Interaction.lean](ContactRigidity/Local/Interaction.lean): the return map after removal of its linear part.
@@ -118,15 +118,15 @@ Near a periodic point:
 - [ContactRigidity/Local/NormalFormProof.lean](ContactRigidity/Local/NormalFormProof.lean): proof of the balanced normal form.
 - [ContactRigidity/Local/NormalFormStep.lean](ContactRigidity/Local/NormalFormStep.lean): one step of the normal form.
 - [ContactRigidity/Local/Orbit.lean](ContactRigidity/Local/Orbit.lean): the end point of a long orbit.
-- [ContactRigidity/Local/PeriodicLeaf.lean](ContactRigidity/Local/PeriodicLeaf.lean): a conjugacy is smooth along the stable leaf of a periodic point.
+- [ContactRigidity/Local/PeriodicLeaf.lean](ContactRigidity/Local/PeriodicLeaf.lean): smoothness of every finite order at the centre of the stable plaque of a periodic point.
 - [ContactRigidity/Local/RealUnitSeq.lean](ContactRigidity/Local/RealUnitSeq.lean): real exponential polynomials with unit frequencies.
 - [ContactRigidity/Local/ReebChart.lean](ContactRigidity/Local/ReebChart.lean): a strict Darboux chart that straightens the Reeb flow.
 - [ContactRigidity/Local/ReturnMap.lean](ContactRigidity/Local/ReturnMap.lean): the return map in a strict Darboux chart.
-- [ContactRigidity/Local/SameStat.lean](ContactRigidity/Local/SameStat.lean): equal linking times give equal stationary values.
-- [ContactRigidity/Local/Taylor.lean](ContactRigidity/Local/Taylor.lean): taylor polynomials with control of the gradient, and Legendrian graphs.
+- [ContactRigidity/Local/SameStat.lean](ContactRigidity/Local/SameStat.lean): the linking-time expansion and comparison. For sufficiently high jets, suppose that for each positive endpoint tolerance, all sufficiently large iterates admit a common linking time in the prescribed small ball. Then the stationary values agree through the prescribed weight.
+- [ContactRigidity/Local/Taylor.lean](ContactRigidity/Local/Taylor.lean): Taylor polynomials with control of the gradient, and Legendrian graphs.
 - [ContactRigidity/Local/TimeEval.lean](ContactRigidity/Local/TimeEval.lean): evaluation of formal times.
 - [ContactRigidity/Local/Transfer.lean](ContactRigidity/Local/Transfer.lean): transfer of links through a conjugacy.
-- [ContactRigidity/Local/WeightBasis.lean](ContactRigidity/Local/WeightBasis.lean): decomposition of a real endomorphism by the modulus of the eigenvalues.
+- [ContactRigidity/Local/WeightBasis.lean](ContactRigidity/Local/WeightBasis.lean): decomposition by eigenvalue modulus for a real endomorphism whose eigenvalues all have modulus strictly between zero and one.
 
 From periodic points to the manifold:
 
@@ -151,7 +151,7 @@ Marked lengths:
 - [ContactRigidity/Marked/Cocycle.lean](ContactRigidity/Marked/Cocycle.lean): continuous cocycles over a flow.
 - [ContactRigidity/Marked/Conjugacy.lean](ContactRigidity/Marked/Conjugacy.lean): the conjugacy with the same time.
 - [ContactRigidity/Marked/FreeFlow.lean](ContactRigidity/Marked/FreeFlow.lean): the geodesic flow of the universal cover in negative curvature.
-- [ContactRigidity/Marked/HolderTime.lean](ContactRigidity/Marked/HolderTime.lean): hölder continuity of the time along a flow.
+- [ContactRigidity/Marked/HolderTime.lean](ContactRigidity/Marked/HolderTime.lean): Hölder regularity of continuous travel times between Hölder endpoints of a smooth flow with nonzero generator at the arrival point.
 - [ContactRigidity/Marked/Induced.lean](ContactRigidity/Marked/Induced.lean): the induced map on oriented geodesics.
 - [ContactRigidity/Marked/Length.lean](ContactRigidity/Marked/Length.lean): closed geodesics and deck transformations.
 - [ContactRigidity/Marked/Quotient.lean](ContactRigidity/Marked/Quotient.lean): the space of oriented geodesics.

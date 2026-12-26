@@ -37,9 +37,9 @@ Hypotheses of Theorem 1.1 and of Corollary 6.1:
 
 | Name in Lean | Theorem | Source |
 | --- | --- | --- |
-| `StableManifoldTheorem` | stable manifold theorem for smooth Anosov flows on closed manifolds, with smooth plaques whose derivatives of each order depend continuously on the centre | Fisher and Hasselblatt, *Hyperbolic flows*, Theorem 6.1.1; for all derivatives Hirsch and Pugh, *Stable manifolds and hyperbolic sets*, Proc. Sympos. Pure Math. 14 (1970), as stated by Hurder and Katok, *Publ. Math. IHÉS* 72 (1990), page 10 |
+| `StableManifoldTheorem` | stable manifold theorem for smooth Anosov flows on closed manifolds, with smooth plaques whose derivatives of each order depend continuously on the centre, including the local characterization by uniformly close forward orbits that converge to one another | Fisher and Hasselblatt, *Hyperbolic flows*, Theorem 6.1.1; for all derivatives Hirsch and Pugh, *Stable manifolds and hyperbolic sets*, Proc. Sympos. Pure Math. 14 (1970), as stated by Hurder and Katok, *Publ. Math. IHÉS* 72 (1990), page 10 |
 | `ClosingLemma` | Anosov closing lemma, for one orbit segment of length at least one | Fisher and Hasselblatt, Theorem 5.3.10 |
-| `SymplecticFiniteJetTheorem` | finite jets determine a hyperbolic symplectic germ up to a symplectic conjugacy of finite regularity | Banyaga, de la Llave and Wayne, *J. Geom. Anal.* 6 (1996) |
+| `SymplecticFiniteJetTheorem` | finite jets determine a hyperbolic symplectic germ up to a symplectic conjugacy of finite regularity tangent to the identity | Banyaga, de la Llave and Wayne, *J. Geom. Anal.* 6 (1996) |
 | `JourneTheorem` | regularity lemma for continuous functions that are uniformly smooth along two continuous foliations with uniformly smooth leaves and complementary tangent spaces | Journé, *Rev. Mat. Iberoamericana* 4 (1988) |
 
 Further hypotheses of Corollary 6.1:
@@ -47,7 +47,7 @@ Further hypotheses of Corollary 6.1:
 | Name in Lean | Theorem | Source |
 | --- | --- | --- |
 | `AnosovGeodesicFlow` | the geodesic flow of a closed connected manifold of dimension at least two with negative curvature is Anosov | Anosov, Proc. Steklov Inst. Math. 90 (1967); Fisher and Hasselblatt, Theorem 5.2.4 |
-| `MarkedOrbitEquivalence` | for two closed connected negatively curved manifolds of the same dimension, an isomorphism of fundamental groups is realized by an equivariant, locally Hölder orbit equivalence of the lifted geodesic flows | Butt, *Geom. Topol.* 29 (2025), Construction 2.1, Theorem 2.38, Section 2.3.2, after Gromov, *Enseign. Math.* 46 (2000), and Hamenstädt, *Ergodic Theory Dynam. Systems* 12 (1992) |
+| `MarkedOrbitEquivalence` | for two closed connected negatively curved manifolds of the same dimension, an isomorphism of fundamental groups is realized by an equivariant, locally Hölder orbit equivalence of the lifted geodesic flows with increasing bijective time changes and a common positive Hölder exponent | Butt, *Geom. Topol.* 29 (2025), Construction 2.1, Theorem 2.38, Section 2.3.2, after Gromov, *Enseign. Math.* 46 (2000), and Hamenstädt, *Ergodic Theory Dynam. Systems* 12 (1992) |
 | `AnosovTransitivity` | an Anosov flow on a closed connected manifold with dense periodic points has a dense orbit | Fisher and Hasselblatt, Theorem 6.2.11 |
 | `LivsicTheorem` | Livšic's theorem for Hölder functions and smooth Anosov flows with a dense orbit on closed connected manifolds | Fisher and Hasselblatt, Theorem 7.2.1 |
 
@@ -56,8 +56,8 @@ The paper also recalls arguments for three of these: the finite-jet theorem in t
 ## What is not in Lean
 
 - Remarks that follow from Theorem 1.1 and are not stated separately: the linear return maps at corresponding periodic orbits are symplectically conjugate, and the conjugacy preserves the contact volume.
-- Lemma 2.1 and Lemma 4.4 in the words of the paper, with Hamiltonian flows. The library proves both with generating functions, Lemma 4.4 for generating functions of degree at least two in the first group of variables.
-- Proposition 4.1 for whole leaves. The library proves smoothness of each finite order on the plaque of a periodic point, near that point, and passes from there to all plaques.
+- The Hamiltonian formulations of Lemmas 2.1 and 4.4 and the exact complex resonance condition in Lemma 2.1. Lean uses balanced generating functions. In Lemma 4.4 every nonzero monomial must have degree at least two in the first group of variables.
+- Proposition 4.1 for whole leaves. The library proves smoothness of each finite order at the centre of the stable plaque of a periodic point, and passes from there to all plaques.
 - Remark 4.3, an example of an interaction at weight four.
 - The remark in the proof of Corollary 6.1 on unoriented geodesics, and the alternative way to the Hölder property of the orbit equivalence.
 - The discussion of earlier results.
@@ -71,7 +71,7 @@ See [CLAIM_MAP.tsv](CLAIM_MAP.tsv) for the map from the paper to Lean and [WHAT_
 
        bash scripts/check.sh
 
-   It checks the frozen statement files, scans every Lean source for forbidden constructs (it allows exactly the two open theorem bodies in `RegistryChallenge.lean`), builds the library and prints the axioms of every declaration in the claim map. The first run also builds the part of Tau Ceti that the proof uses. It ends with:
+   It checks the frozen statement files, scans every Lean source for forbidden constructs (it allows exactly the two open theorem bodies in `RegistryChallenge.lean`), builds the library and checks the axioms of the ten primary declarations in the `lean_declaration` column of the claim map. It prints a summary. The first run also builds the part of Tau Ceti that the proof uses. The final lines are
 
        Audited 10 distinct declarations across 8 mapped rows (0 unmapped).
        PASS All mapped declarations use only permitted kernel axioms.

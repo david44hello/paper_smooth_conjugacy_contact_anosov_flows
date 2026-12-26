@@ -167,14 +167,17 @@ status:
     MarkedOrbitEquivalence, AnosovTransitivity and LivsicTheorem. The paper also recalls arguments
     for the finite-jet theorem (proof of Lemma 2.1), for the continuous dependence of the plaques in
     each finite order (Section 5.1) and for the equivariant marked orbit equivalence (proof of
-    Corollary 6.1); Lean takes all three as published. Proved in the library in its own form and not
-    compared: a normal form with a balanced generating function in place of Lemma 2.1, given the
-    finite-jet theorem; Lemma 3.1 for this local model; Lemma 4.2; Lemma 4.4 for generating functions
-    of degree at least 2 in the first variables; smoothness of each finite order on the stable plaque
-    near a periodic point, a part of Proposition 4.1, given the stable manifold theorem and the
-    finite-jet theorem; and the bounds of Section 5.2. Not in Lean: the remarks after Theorem 1.1 on return maps and contact volume, Remark 4.3, the remark on
-    unoriented geodesics and the alternative way to the Hoelder property in the proof of
-    Corollary 6.1.
+    Corollary 6.1). Lean takes all three as published. Outside the comparison, the library
+    derives a balanced generating-function form of Lemma 2.1 from the finite-jet theorem.
+    It proves Lemma 3.1 for common local links at sufficiently high jet order, Lemma 4.2,
+    and Lemma 4.4 for balanced generating functions in which every nonzero monomial has degree
+    at least 2 in the first variables. Given the stable manifold and finite-jet theorems,
+    it proves each finite order of smoothness at the centre of a periodic stable plaque
+    (part of Proposition 4.1). It also gives the bounds of Section 5.2 under the stated estimates.
+    Outside Lean are the Hamiltonian formulations and the exact complex resonance condition of
+    Lemma 2.1, the remarks after Theorem 1.1 on return maps and contact volume, Remark 4.3,
+    and the remark on unoriented geodesics and alternative argument for the Hoelder property
+    in the proof of Corollary 6.1.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
