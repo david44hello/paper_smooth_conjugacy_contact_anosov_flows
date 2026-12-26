@@ -1,0 +1,215 @@
+version: v0.4
+project:
+  name: >-
+    Smooth rigidity of contact Anosov flows and marked lengths, given published theorems
+  description: >-
+    Two compared theorems, the main results of Dave Goel's paper "Every Time-Preserving Conjugacy
+    Between Smooth Contact Anosov Flows Is Smooth" (version 1), proved in Lean 4.37.0 from Lean's
+    three standard axioms with published theorems of other authors as hypotheses.
+    (1) Theorem 1.1 (smooth_rigidity): a homeomorphism between closed contact manifolds of dimension
+    2d+1, d >= 1, that conjugates their Anosov Reeb flows with the same time is smooth, has a smooth
+    inverse, and pulls the target contact form back to the source contact form. Four published
+    theorems are hypotheses: the stable manifold theorem for Anosov flows, the Anosov closing lemma,
+    the finite-jet theorem of Banyaga, de la Llave and Wayne for hyperbolic symplectic germs, and
+    Journe's regularity lemma.
+    (2) Corollary 6.1 (marked_length_rigidity): let two closed connected Riemannian manifolds of the
+    same dimension, at least 2, have negative sectional curvature, and let an isomorphism of their
+    fundamental groups match the lengths of closed geodesics in every nontrivial free homotopy
+    class, iterates counted. Then the geodesic flows have a smooth strict contact conjugacy that
+    respects this marking. The map on oriented geodesics of the universal covers given by the marking
+    on end points is a smooth diffeomorphism that preserves the reduced two-forms and carries the
+    Liouville current of the first manifold to that of the second, and the volumes are equal. It
+    takes the same four hypotheses and four more: the Anosov property of geodesic flows in negative
+    curvature, the marked orbit equivalence, transitivity of Anosov flows with dense periodic points
+    on connected manifolds, and Livsic's theorem. It does not claim an isometry.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.DS, math.DG, math.SG]
+  msc2020: [37D20, 37D40, 37C15, 53C24]
+sources:
+- title: "Every Time-Preserving Conjugacy Between Smooth Contact Anosov Flows Is Smooth"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25645755
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25645755
+  relationship: formalizes
+  note: >-
+    Preprint. 10.5281/zenodo.25645755 is the concept DOI for all versions, version 1 is
+    10.5281/zenodo.25645756 (December 26, 2026). Theorem 1.1 and Corollary 6.1 have the numbers of
+    version 1.
+- title: "Hyperbolic flows"
+  authors: [Todd Fisher, Boris Hasselblatt]
+  id: https://www.ms.u-tokyo.ac.jp/publication/docs/lecturenotes16-hasselblatt.pdf
+  type: book
+  location: https://www.ms.u-tokyo.ac.jp/publication/docs/lecturenotes16-hasselblatt.pdf
+  relationship: other
+  note: >-
+    Theorem 6.1.1 (StableManifoldTheorem, with continuous dependence of the plaques in the C^1
+    topology; for all derivatives see Hirsch and Pugh), Theorem 5.3.10 (ClosingLemma), Theorem 5.2.4
+    (AnosovGeodesicFlow), Theorem 6.2.11 (AnosovTransitivity) and Theorem 7.2.1 (LivsicTheorem) are
+    hypotheses.
+- title: "Stable manifolds and hyperbolic sets"
+  authors: [Morris W. Hirsch, Charles C. Pugh]
+  id: "Proc. Sympos. Pure Math. 14 (1970), 133-164"
+  type: paper
+  relationship: other
+  note: >-
+    Smooth stable plaques that depend continuously on the centre with all derivatives, part of the
+    hypothesis StableManifoldTheorem.
+- title: "Differentiability, rigidity and Godbillon-Vey classes for Anosov flows"
+  authors: [Steven Hurder, Anatole Katok]
+  id: 10.1007/BF02699130
+  type: paper
+  location: https://doi.org/10.1007/BF02699130
+  relationship: other
+  note: >-
+    Page 10 states the theorem of Hirsch and Pugh for Anosov flows: the leaves are as smooth as the
+    flow and depend continuously on the point in the smooth topology on immersions.
+- title: "Cohomology equations near hyperbolic points and geometric versions of Sternberg linearization theorem"
+  authors: [Augustin Banyaga, Rafael de la Llave, C. Eugene Wayne]
+  id: 10.1007/BF02921624
+  type: paper
+  location: https://doi.org/10.1007/BF02921624
+  relationship: other
+  note: >-
+    The symplectic case of the main theorem for diffeomorphisms is the hypothesis
+    SymplecticFiniteJetTheorem. The source states it for germs of finite class.
+- title: "A regularity lemma for functions of several variables"
+  authors: [Jean-Lin Journe]
+  id: 10.4171/RMI/69
+  type: paper
+  location: https://doi.org/10.4171/RMI/69
+  relationship: other
+  note: >-
+    The theorem on page 187 is the hypothesis JourneTheorem.
+- title: "Quantitative marked length spectrum rigidity"
+  authors: [Karen Butt]
+  id: 10.2140/gt.2025.29.3995
+  type: paper
+  location: https://doi.org/10.2140/gt.2025.29.3995
+  relationship: other
+  note: >-
+    Construction 2.1, Theorem 2.38 and Section 2.3.2 give the hypothesis MarkedOrbitEquivalence.
+- title: "Three remarks on geodesic dynamics and fundamental group"
+  authors: [Mikhail Gromov]
+  id: "Enseign. Math. 46 (2000), 391-402"
+  type: paper
+  relationship: other
+  note: >-
+    Origin of the averaging construction behind MarkedOrbitEquivalence, as Butt recalls it in
+    Section 2.3.2.
+- title: "Time-preserving conjugacies of geodesic flows"
+  authors: [Ursula Hamenstaedt]
+  id: 10.1017/S0143385700006581
+  type: paper
+  location: https://doi.org/10.1017/S0143385700006581
+  relationship: other
+  note: >-
+    Pages 67-74, marked conjugacies of geodesic flows. The paper recalls this construction in the
+    proof of Corollary 6.1.
+- title: "Geodesic flows on closed Riemannian manifolds with negative curvature"
+  authors: [D. V. Anosov]
+  id: "Proc. Steklov Inst. Math. 90 (1967)"
+  type: paper
+  relationship: other
+  note: >-
+    The main result of the monograph, that these flows are Anosov, is the hypothesis
+    AnosovGeodesicFlow. It is Theorem 5.2.4 of Fisher and Hasselblatt.
+related_formalizations:
+- title: "Tau Ceti"
+  id: https://github.com/TauCetiProject/TauCeti
+  relationship: builds-on
+  note: >-
+    Version v4.37.0 is a Lake dependency. It supplies contact forms and Reeb fields, strict Darboux
+    charts, the Riemannian geometry of the universal cover, unit cosphere bundles and Liouville
+    measures. The compared theorems and their proofs are new.
+prover:
+  name: Lean
+  version: v4.37.0
+dependencies:
+- name: mathlib
+  version: v4.37.0
+- name: TauCeti
+  version: v4.37.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Smooth rigidity of contact Anosov flows and marked lengths, given published theorems
+  abstract: >-
+    Lean 4.37.0 proofs of Theorem 1.1 and Corollary 6.1 (version 1) of Dave Goel's paper. A
+    time-preserving topological conjugacy of Anosov Reeb flows on closed contact manifolds of
+    dimension at least 3 is a smooth diffeomorphism that preserves the contact forms. For closed
+    connected negatively curved Riemannian manifolds of the same dimension, at least 2, equal marked
+    lengths give equal Liouville currents under the marking and equal volumes. Eight published
+    theorems are hypotheses, four of them for Theorem 1.1.
+status:
+  scope: >-
+    Compared in RegistryChallenge.lean (2 declarations): Theorem 1.1 of version 1 in full, and
+    Corollary 6.1 of version 1 with the map on end points expressed by orbits of the fundamental
+    groups. That this condition determines the end points is standard geometry and is not proved in
+    Lean. Both are given the published theorems StableManifoldTheorem, ClosingLemma,
+    SymplecticFiniteJetTheorem and JourneTheorem, and for the corollary also AnosovGeodesicFlow,
+    MarkedOrbitEquivalence, AnosovTransitivity and LivsicTheorem. The paper also recalls arguments
+    for the finite-jet theorem (proof of Lemma 2.1), for the continuous dependence of the plaques in
+    each finite order (Section 5.1) and for the equivariant marked orbit equivalence (proof of
+    Corollary 6.1). Lean takes all three as published. Outside the comparison, the library
+    derives a balanced generating-function form of Lemma 2.1 from the finite-jet theorem.
+    It proves Lemma 3.1 for common local links at sufficiently high jet order, Lemma 4.2,
+    and Lemma 4.4 for balanced generating functions in which every nonzero monomial has degree
+    at least 2 in the first variables. Given the stable manifold and finite-jet theorems,
+    it proves each finite order of smoothness at the centre of a periodic stable plaque
+    (part of Proposition 4.1). It also gives the bounds of Section 5.2 under the stated estimates.
+    Outside Lean are the Hamiltonian formulations and the exact complex resonance condition of
+    Lemma 2.1, the remarks after Theorem 1.1 on return maps and contact volume, Remark 4.3,
+    and the remark on unoriented geodesics and alternative argument for the Hoelder property
+    in the proof of Corollary 6.1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    (1) The geodesic flow is defined on unit covectors with the form p dq in place of unit tangent
+    vectors; the metric identifies the two. (2) The boundary at infinity is not constructed. The map
+    on pairs of end points is described by orbits of the fundamental groups: orbit points at bounded
+    distance from a ray of a geodesic go to orbit points at bounded distance from the corresponding
+    ray of its image. (3) The space of oriented
+    geodesics is any smooth manifold with a surjective submersion from the unit bundle whose fibres
+    are the orbits; the corollary proves that it exists and holds for each one. The reduced form is
+    the two-form whose pullback is the exterior derivative of the canonical form. (4) The length for
+    a class is a period L > 0 of a closed geodesic for which the loop on [0, L] lies in that class. It
+    need not be the least period, so iterates are counted as in the paper.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: ContactRigidity
+  statements:
+  - source: "Theorem 1.1. Time-preserving topological conjugacies of Anosov Reeb flows on closed contact manifolds of dimension 2d+1, d >= 1, are smooth diffeomorphisms that preserve the contact forms, given four published theorems."
+    lean: ContactRigidity.smooth_rigidity
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 6.1. For closed connected negatively curved Riemannian manifolds of the same dimension, at least 2, an isomorphism of fundamental groups that matches the lengths in every nontrivial free homotopy class gives a smooth strict contact conjugacy that respects the marking, a smooth diffeomorphism of the spaces of oriented geodesics that preserves the reduced forms and carries the first Liouville current to the second, and equal volumes, given eight published theorems."
+    lean: ContactRigidity.marked_length_rigidity
+    module: RegistryChallenge
+    status: proved
