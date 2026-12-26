@@ -1,0 +1,1147 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Every Time-Preserving Conjugacy Between Smooth Contact Anosov Flows Is Smooth},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\title[Conjugacies between smooth contact Anosov flows]{Every Time-Preserving Conjugacy Between Smooth Contact Anosov Flows Is Smooth}
+\author{Dave Goel}
+\subjclass[2020]{Primary 37D20; Secondary 37D40, 37C15, 53C24}
+\keywords{contact Anosov flow, Reeb flow, smooth conjugacy, rigidity, marked length spectrum, Liouville current, geodesic flow}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25645756}{December 26, 2026, 03:35 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/JXVKW.SJWNG}{mathpreprints.org/JXVKW.SJWNG}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Every time-preserving topological conjugacy of smooth Anosov Reeb
+flows on closed manifolds is a smooth diffeomorphism preserving the
+contact forms. No pinching or regularity of the Anosov splitting
+beyond that supplied by hyperbolicity is required. At each periodic
+orbit we extract a stationary value from the temporal function of
+stable and unstable plaques. Successive symplectic changes of
+coordinates recover the two axis maps even when the return map has
+resonances or Jordan blocks. Interpolation on plaques centered on a
+single periodic orbit gives derivative bounds independent of the
+orbit. As a consequence, the marked length spectrum of a closed
+negatively curved Riemannian manifold determines its Liouville
+current and its Riemannian volume.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/JXVKW.SJWNG}{mathpreprints.org/JXVKW.SJWNG} and \href{https://github.com/david44hello/paper_smooth_conjugacy_contact_anosov_flows/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 03:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25645756}{doi:10.5281/zenodo.25645756} (latest \href{https://doi.org/10.5281/zenodo.25645755}{25645755}) \textperiodcentered{} \href{https://github.com/david44hello/paper_smooth_conjugacy_contact_anosov_flows/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+A time-preserving conjugacy sends each trajectory to a trajectory
+with the same clock. In a contact flow this clock measures an area.
+Four short stable and unstable arcs can
+project to a closed rectangle in a transverse disk. The signed area
+of the rectangle determines the time displacement between the
+two endpoints of the lifted path. We show that these displacements determine
+the smooth structure of the flow.
+
+Throughout, smooth means $C^\infty$. A contact form $\alpha$ on a
+manifold $M$ of dimension $2d+1$ satisfies
+$\alpha\wedge(d\alpha)^d\ne0$ everywhere. Its Reeb vector field $X$
+is specified by $\alpha(X)=1$ and $\iota_Xd\alpha=0$. Its flow
+$\varphi^t$ preserves $\alpha$. We call it Anosov if there is a
+continuous invariant splitting
+\[
+ TM=E^s\oplus\mathbb RX\oplus E^u
+\]
+with uniform exponential contraction on $E^s$ in positive time and
+on $E^u$ in negative time.
+
+\begin{theorem}\label{thm:main}
+Let $(M,\alpha)$ and $(M',\alpha')$ be closed smooth contact
+manifolds of dimension $2d+1$, $d\ge1$, with smooth contact forms
+whose Reeb flows $\varphi^t,{\varphi'}^t$ are Anosov.
+Suppose a homeomorphism $h:M\to M'$ satisfies
+\[
+ h\circ\varphi^t={\varphi'}^t\circ h\qquad(t\in\mathbb R).
+\]
+Then $h$ is a smooth diffeomorphism and $h^*\alpha'=\alpha$.
+\end{theorem}
+
+In particular the linear return maps at corresponding periodic
+orbits are symplectically conjugate on the contact hyperplanes.
+The conjugacy preserves the full contact volume. Applied to geodesic
+flows, the theorem shows the following for closed negatively curved
+Riemannian manifolds with the same marked length spectrum: the marking
+identifies their Liouville currents and their volumes agree
+(Corollary~\ref{cor:mls}).
+Whether equal marked lengths imply an isometry of the base manifolds
+in general is a further question.
+
+\subsection*{Earlier results.}
+In dimension three, Feldman and Ornstein \cite[Theorem~5.2]{FO}
+established $C^1$ regularity under their hypotheses. For smooth contact
+Anosov flows in dimension three, smooth conjugacy was already known (see
+\cite[Section~1]{GRH1} and \cite[Theorem~1.1]{GRH3}).
+For contact flows with $C^1$ Anosov splitting, Hamenst\"adt
+\cite{Ha93} established regularity of the conjugacy. Gogolev and
+Rodriguez Hertz \cite{GRH1,GRH} developed matching and bootstrap
+arguments, obtaining smooth conjugacy for two $2$-pinched contact
+Anosov flows \cite[Corollary~1.13]{GRH}. In dimension three
+there is also a rigidity theorem for volume-preserving Anosov flows
+with a suspension alternative \cite[Theorem~1.1]{GRH3}.
+Theorem~\ref{thm:main} holds in every dimension $2d+1\ge3$, and both
+invariant distributions can be merely H\"older continuous.
+
+Our local argument builds on D'Ambrosio's study of marked length
+spectrum rigidity \cite[Section~4]{DA}. That paper expands the temporal
+function along a periodic return in symplectic normal form and
+deduces smoothness along the two periodic leaves under a
+nonresonance condition. We use its normal form and boundary problem
+in a local section, giving the details in
+Sections~\ref{sec:local}--\ref{sec:expansion}. Our use of the
+coefficients differs at resonances. For instance, if a multiplier
+is the square of another, a term linear in one stable coordinate
+and a term quadratic in a slower coordinate may have exactly the
+same exponential dependence on the number of iterates.
+
+\subsection*{How we treat coincident rates.}
+For each complex exponential we evaluate its polynomial coefficient
+at zero and then group by modulus. This retains a stationary value
+involving only the two families of Lagrangian graphs. We recover
+the coordinates in order of contraction, starting with the slowest
+block. At each step we also match the lower Taylor terms of both
+families of graphs. Leaving those terms unmatched would allow their
+interactions to enter later coefficients. The changes of coordinates
+used to match them preserve the entire stationary value
+(Section~\ref{sec:periodic}). Only finitely many weights are needed
+at any one periodic orbit.
+
+Finally we bound high derivatives on the plaques centered along
+one periodic orbit at a time. Contraction controls the highest
+derivative, while a common modulus of continuity controls the products
+of lower derivatives by interpolation. This yields uniform estimates
+without any uniformity assumption on the periodic normal forms.
+Density and Journ\'e's lemma finish the argument in
+Section~\ref{sec:global}.
+
+\section{The local time displacement and the return map}\label{sec:local}
+
+\subsection{A rectangle in a section}
+Fix a periodic point $x$, and take a small smooth transverse disk through it.
+Write $0$ for $x$ in the disk, $P$ for the germ of the return after one
+period and $\omega$ for the restriction of $d\alpha$. Projection along
+short flow arcs identifies the tangent bundle of the section with
+$TM/\mathbb RX$, where $X$ is the Reeb vector field. The form $d\alpha$
+descends to this quotient and is flow invariant. Hence $\omega$ is
+symplectic and $P$ preserves it, even though the return time varies.
+The derivative at $0$ is hyperbolic. The analogous objects at $h(x)$
+are denoted by primes.
+
+The weak stable and weak unstable foliations cut the disk in two
+transverse foliations. Their plaques are smooth Lagrangian disks.
+Indeed, $\alpha$ and $d\alpha$ vanish on the strong stable bundle by
+invariance and forward contraction, and on the strong unstable bundle
+by backward contraction. The two projected subbundles are complementary
+and isotropic, hence both have dimension $d$. We use the local manifold
+theorem for these plaques (see also Section~\ref{sec:global}).
+The stable and unstable plaques through zero are the local invariant
+manifolds of $P$.
+
+Projecting $h$ along the target flow gives a homeomorphism of section
+germs $\psi$. The analogous projection for $h^{-1}$ gives its inverse.
+The periods agree, so $\psi P=P'\psi$ as germs by uniqueness of the
+nearby intersection at times close to the period. Uniform continuity of
+$h$ and $h^{-1}$ preserves convergence of forward and backward orbits
+with synchronous time. Thus $h$ carries strong leaves to strong leaves
+and $\psi$ carries the two plaque families to their counterparts.
+Here and below we shrink disks so the local statements hold. For example,
+a path on one leaf remaining in a foliation box lies on one plaque,
+since the transverse coordinates of the leaf there are countable.
+
+For $p$ on the stable axis and $q$ on the unstable axis let $z$ be the
+intersection of the unstable plaque of $p$ and the stable plaque of $q$.
+Take the oriented boundary $0,p,z,q,0$ along these plaques. If
+$d\lambda=\omega$ in the disk, put
+\[
+ T(p,q)=\oint_{0,p,z,q,0}\lambda .
+\]
+The primitive restricts to an exact form on each plaque and any
+two primitives differ by an exact form on the disk. Thus the integral
+is independent of paths and primitive. In flow coordinates the contact form is
+$dt+\alpha|_{\mathrm{disk}}$. On each local weak plaque $\alpha$ is
+closed because $d\alpha$ vanishes there. The local level sets of a
+primitive are exactly the strong plaques, since its derivative in
+the flow direction is one and in the strong directions it is zero.
+Lifting the four sides along strong leaves
+therefore gives final time displacement $-T(p,q)$. The displacement
+is preserved even for a homeomorphism. In fact each lifted side remains
+in a single strong plaque under $h$, and within a flow box the endpoint
+over a specified projected point of that plaque is unique. Thus no
+integration along a nonsmooth image curve is needed. Writing $h_s,h_u$
+for the axis maps induced by $\psi$, we obtain
+\begin{equation}\label{eq:temporal}
+ T(P^k p,q)=T'({P'}^k h_s(p),h_u(q))\qquad(k\geq0)
+\end{equation}
+for sufficiently small $p,q$, since the stable iterates remain local.
+The projections between the strong plaques through $x$ and the two
+axes are smooth local diffeomorphisms, and likewise in the target.
+
+\subsection{A symplectic normal form of prescribed finite regularity}
+We use the normal form in \cite[Lemma~4.2]{DA}. We give details,
+including the finite differentiability step of
+Banyaga, de la Llave and Wayne \cite{BLW}, to specify the local
+hypotheses and the role of Jordan blocks.
+
+\begin{lemma}\label{lem:normal}
+Given any sufficiently large finite integer $r$, there are $C^r$
+symplectic coordinates $(s,u)$ with form $\sum_i ds_i\wedge du_i$
+in which
+\[
+ P=S\circ\Phi^1,\qquad S(s,u)=(D_\mu s,D_\mu^{-1}u).
+\]
+Here we display the coordinates after complexifying and taking dual
+eigenbases for the semisimple part $S$ of $DP(0)$, with
+$D_\mu=\operatorname{diag}(\mu_i)$ and $0<|\mu_i|<1$.
+Complex conjugation pairs the nonreal coordinates. The map $\Phi^\tau$
+is the local Hamiltonian flow of a real polynomial
+\[
+ H=\sum_{\alpha,\beta} c_{\alpha\beta}s^\alpha u^\beta,\qquad
+ |\alpha|,|\beta|\geq1,\qquad \mu^\alpha=\mu^\beta ,
+\]
+with nilpotent linear Hamiltonian vector field at zero.
+In particular $S$ commutes with $\Phi^\tau$, and the two axes are
+$u=0$ and $s=0$.
+\end{lemma}
+
+\begin{proof}
+First we recall why a sufficiently high common jet suffices. We work in
+Darboux coordinates, so the symplectic form is constant. Suppose
+$P_0,P_1$ are smooth symplectic germs with common hyperbolic linear
+part $A$ and equal jets through degree $K$. Set $E=P_0^{-1}P_1$.
+The path $E_\tau(z)=\tau^{-1}E(\tau z)$ extends smoothly to the
+identity at $\tau=0$ and is symplectic. For $P_\tau=P_0 E_\tau$
+the velocity $\partial_\tau P_\tau\circ P_\tau^{-1}$ is locally
+Hamiltonian, say $X_{f_\tau}$, with $f_\tau(0)=0$ and vanishing jet
+through $K$. We use $\iota_{X_f}\omega=df$.
+It is enough to solve
+\begin{equation}\label{eq:flat}
+ a_\tau-a_\tau\circ P_\tau^{-1}=f_\tau
+\end{equation}
+with $a_\tau$ continuous in $C^{r+1}$ and $da_\tau(0)=0$.
+For then the flow $U_\tau$ of $X_{a_\tau}$ starting at the identity
+and $P_\tau U_\tau P_0^{-1}$ have the same velocity and initial value.
+This gives the desired $C^r$ symplectic conjugacy.
+
+For clarity, a cone decomposition gives a local solution. Use adapted
+Euclidean norms on the stable and unstable linear spaces so
+$\|A_s\|,\|A_u^{-1}\|<1$. Cut off $P_\tau-A$ on a small ball to
+obtain global diffeomorphisms $Q_\tau$ uniformly $C^1$-close to $A$.
+Indeed the nonlinear part then has arbitrarily small Lipschitz norm,
+so solving for an inverse is a contraction after applying $A^{-1}$.
+On $|s|\le 2|u|$ the forward map preserves this cone and expands
+$|u|$ by a fixed factor $\rho>1$. The inverse does the same for $|s|$
+on $|u|\le 2|s|$. Both follow from the strict linear inequalities
+and smallness of the perturbation. Extend $f_\tau$ with a smooth cutoff
+and split it by a smooth degree-zero partition away from the origin
+as $f_\tau^u+f_\tau^s$, supported in these respective cones.
+Derivatives of order $i\le r+1$ of the two terms are
+$O(|z|^{K+1-i})$ near zero, by Taylor's formula and homogeneity, and
+the terms extend by zero there. Put
+\[
+ a_\tau=\sum_{j\ge0}f_\tau^u\circ Q_\tau^{-j}
+              -\sum_{j\ge1}f_\tau^s\circ Q_\tau^{j}.
+\]
+If the first summand or one of its derivatives can be nonzero,
+$|Q_\tau^{-j}z|\le C\rho^{-j}|z|$ by forward invariance, with the
+reverse estimate for the second. For any $\Lambda>1$ strictly above
+the two uniform first derivative bounds, derivatives of order
+$i=1,\ldots,r+1$ of $Q_\tau^{\pm j}$ are bounded by
+$C_i\Lambda^{ij}$. This follows inductively by the chain rule,
+summing the geometric bound for the terms with lower derivatives.
+In particular, on each fixed compact set $K_0$,
+\[
+ \|D^i(f_\tau^u\circ Q_\tau^{-j})\|_{C^0(K_0)}
+ \le C_{K_0,i}\Lambda^{ij}\rho^{-j(K+1-i)}
+ \qquad(0\le i\le r+1),
+\]
+and the same bound applies to $f_\tau^s\circ Q_\tau^j$.
+Choose $K$ so $\Lambda^{r+1}\rho^{-(K-r)}<1$, using $\rho,\Lambda$
+fixed in advance from $A$. On compact sets both series then converge
+uniformly through order $r+1$, continuously in $\tau$, and telescope
+to \eqref{eq:flat} locally. Their first and second differentials vanish at zero, so
+$DU_\tau(0)=I$.
+
+It remains to construct the jet to which we apply this argument.
+Start in Darboux coordinates and write $A=S A_u^{\rm un}$ for the
+commuting semisimple and unipotent factors. They are symplectic, since
+generalized eigenspaces can pair only for reciprocal eigenvalues.
+The stable and unstable subspaces are in duality. In these bases one
+can arrange by a symplectic change tangent to the identity that the
+$K$-jet of $P$ commutes with $S$. Here are the details. Factor
+$A^{-1}P$, to the desired order, into successive time-one maps with
+homogeneous Hamiltonians of degrees $3,\ldots,K+1$. At each step the
+first nonidentity homogeneous term of a symplectic germ tangent to
+the identity is a Hamiltonian vector field, by the first nonzero
+part of the symplectic identity and the Poincar\'e lemma. Removing
+its flow increases the order. Conjugation by the time-one map of
+a Hamiltonian $F$ of degree $m$ changes the degree-$m$ Hamiltonian
+by $F-F\circ A$ for the choice of conjugation $P\mapsto
+(\Phi_F^1)^{-1}P\Phi_F^1$. Lower degrees are unchanged.
+On the nonidentity eigenspaces of pullback by $S$ this operator is
+invertible, since the remaining factor is unipotent. Eliminate
+those components in increasing order, respecting complex conjugation.
+
+Now $S^{-1}P$ has unipotent linear part. Its pullback on polynomials
+modulo terms of degree $>K$ is unipotent by the degree filtration.
+Taking its powers by the finite binomial formula gives polynomial
+dependence on the exponent. The multiplicative, composition, and
+symplectic jet identities hold at all nonnegative integers and thus
+identically (the symplectic identity is through degree $K-1$).
+Differentiating this one-parameter group at zero yields a polynomial
+vector field through degree $K$, symplectic through degree $K-1$,
+with nilpotent linear part. Its contraction with $\omega$ is a closed
+polynomial one-form, so the field is $X_H$ for a polynomial of degree
+at most $K+1$. It commutes with $S$, whence $H\circ S=H$ on choosing
+zero constant. This is precisely the monomial condition in the
+statement, and it excludes all pure monomials. The time-one map
+recovers the prescribed unipotent jet. Applying the common-jet argument
+to this model composed with $S$ and the normalized germ proves the
+claim. The model preserves the axes and they are its local invariant
+manifolds by hyperbolicity.
+\end{proof}
+\section{A stationary value determined by the times}\label{sec:expansion}
+
+We use the boundary value method of D'Ambrosio
+\cite[Section~4.2, especially Lemma~4.3]{DA}. We need information
+also at products of several stable multipliers. Instead of separating
+linear from nonlinear terms in the time sequence, we retain the
+constant term of the polynomial at \emph{each} exponential rate.
+The result is a critical value that does not involve the Hamiltonian
+of the return map.
+
+In the coordinates of Lemma~\ref{lem:normal}, let the unstable plaque
+of $(p,0)$ and the stable plaque of $(0,q)$ have equations
+\[
+ s=\nabla F_p(u),\qquad u=\nabla G_q(s),
+ \qquad F_p(0)=G_q(0)=0 .
+\]
+Indeed these Lagrangian disks are graphs over neighborhoods of zero
+by transversality, and the corresponding one-forms are closed.
+In particular $\nabla F_p(0)=p$, $\nabla G_q(0)=q$. All differentiations
+are within individual disks. Put $w_i=-\log|\mu_i|$ and
+$D=\operatorname{diag}(t^{w_i})$, where $t$ is formal. The diagonal
+operator $D$ acts by real scalars in real bases of the weight spaces.
+
+\begin{lemma}\label{lem:stat}
+Fix $B>0$ and choose the two normal forms with finite regularity
+sufficiently high for this $B$. For each sufficiently small $p,q$, the
+coefficients through exponent $B$ of
+\begin{equation}\label{eq:stat}
+ \operatorname*{stat}_{s,u}\big\{F_p(Du)+G_q(s)-s\cdot u\big\}
+\end{equation}
+agree with their primed counterparts at $h_s(p),h_u(q)$. Here the
+primed form uses its own weights. A missing coefficient is read as zero.
+The stationary value means substitution of the unique formal solution,
+through weight $B$, of
+\[
+ s=D\nabla F_p(Du),\qquad u=\nabla G_q(s).
+\]
+\end{lemma}
+
+The formal series use nonnegative sums of the finitely many positive
+weights on the two sides. There are only finitely many such sums below
+each bound. After elimination of $s$, the right side for $u$ at weight
+zero is $q$, and each subsequent coefficient uses only earlier ones.
+This also specifies the meaning of \eqref{eq:stat} for potentials of
+finite regularity, by truncating Taylor polynomials at sufficiently high
+degree.
+
+\begin{proof}
+We work on one side and write $F=F_p$, $G=G_q$.
+Let $\theta=\max_i|\mu_i|$. Choose an integer $N\ge2$ with
+$\theta^N<e^{-B}$, and use $r\ge N+4$ in Lemma~\ref{lem:normal}.
+The construction on the other side can use a larger $N$ if needed.
+
+\subsection*{A rescaled boundary problem}
+Let $\delta_i=\mu_i^k$, with $\delta$ also denoting the diagonal
+matrix. Write
+\[
+ \Phi^\tau(z_0)=(a(\tau),\delta b(\tau)),\qquad 0\le\tau\le k .
+\]
+We seek $z_0$ on the first graph with $P^k z_0$ on the second.
+Since $P^k z_0=(\delta a(k),b(k))$ along a local orbit, the conditions are
+\begin{equation}\label{eq:end}
+ a(0)=\nabla F(\delta b(0)),\qquad b(k)=\nabla G(\delta a(k)).
+\end{equation}
+In complex coordinates the equations are
+\begin{align}
+ \dot a_i&=\sum_{\beta_i>0} c_{\alpha\beta}\beta_i
+       a^\alpha b^{\beta-e_i}\delta^{\beta-e_i},\nonumber\\
+ \dot b_i&=-\sum_{\alpha_i>0} c_{\alpha\beta}\alpha_i
+       a^{\alpha-e_i} b^\beta\delta^{\alpha-e_i}.
+ \label{eq:rescale}
+\end{align}
+Both sums range over the monomials of $H$ with the displayed restriction,
+and $\delta^\gamma=\prod_i\delta_i^{\gamma_i}$.
+The second equation uses $\delta^\beta=\delta^\alpha$ to avoid
+negative powers. These are real equations in conjugation-paired
+coordinates. Taylor expansions below in complex coordinates are just
+the complexified Taylor polynomials of real functions.
+
+Write the terms independent of $\delta$ in \eqref{eq:rescale} as
+$Y(a)$ and $Z(b)$ and the respective remainders as $R$ and $L$.
+The flows $Y_\tau,Z_\tau$ of $Y,Z$ are polynomial in time and initial
+value. In fact their linear parts are nilpotent on each common
+multiplier space, and any nonlinear term in component $i$ involves
+only variables with weights strictly smaller than $w_i$.
+This follows from $\mu^\alpha=\mu^\beta$ when one multi-index
+is $e_i$. Successive variation of constants in increasing order
+of weight proves polynomiality, also for negative times.
+
+Use $a(\tau)=Y_\tau(v(\tau))$ and $b(\tau)=Z_{\tau-k}(w(\tau))$.
+In this proof $w(\tau)$ denotes a vector path, distinct from the scalar
+weights $w_i$. Equations \eqref{eq:end}--\eqref{eq:rescale} become
+\begin{align}
+ v(\tau)&=\nabla F(\delta b(0))+
+    \int_0^\tau (DY_\sigma(v(\sigma)))^{-1}R(a(\sigma),b(\sigma),\delta)
+    \,d\sigma,\nonumber\\
+ w(\tau)&=\nabla G(\delta a(k))-
+    \int_\tau^k (DZ_{\sigma-k}(w(\sigma)))^{-1}L(a(\sigma),b(\sigma),\delta)
+    \,d\sigma. \label{eq:fixed}
+\end{align}
+All inverse matrices in these integrals are polynomial by the
+inverse flows. On a fixed small closed supremum ball about the
+constant pair $(p,q)$ the paths $a,b$ and their derivatives with
+respect to the input paths have polynomial bounds in $1+k$.
+Each term of $R,L$ contains at least one $\delta_i$.
+The mean value theorem on the endpoint graphs now shows that the
+right side of \eqref{eq:fixed} differs from $(p,q)$ in norm by
+at most $C(1+k)^C\theta^k$ and has Lipschitz constant at most
+$C(1+k)^C\theta^k$. Here and below $C$ can increase, and can depend on
+the chosen graphs and order. The estimates hold for large $k$, when
+the endpoint arguments lie inside the graph domains.
+Thus the system has a unique fixed point in this ball.
+
+We check that the solution computes the local rectangle. For all
+$0\le j\le k$, the candidates for the successive iterates are
+\[
+ z_j=(D_\mu^j a(j),D_\mu^{k-j} b(j)).
+\]
+The first coordinate has norm at most
+$C_0\theta^j(1+j)^{C_0}(|p|+C(1+k)^C\theta^k)$, and the second has the
+corresponding bound with $k-j,q$. The polynomial bounds here follow
+from the fixed point estimate and $Y_\tau(0)=Z_\tau(0)=0$.
+The constant $C_0$ only depends on the polynomial model on a fixed
+ball. First choose the labels small, then take $k$ sufficiently large
+for those labels. This puts every $z_j$ inside the chart.
+Here $\Phi^\tau$ is computed using the polynomial Hamiltonian on the
+whole coordinate vector space wherever its solutions exist.
+The fixed point supplies such a solution on $[0,k]$. Its unscaled
+coordinates need not stay small for this entire interval.
+The $z_j$ are actual iterates since $\Phi$ commutes with $S$.
+In particular, the segment of model flow needed to evaluate a
+single step at each $z_j$ is local by continuous dependence for
+time one.
+
+For a connected path from $P^k(p,0)$ to this intersection, solve
+\eqref{eq:fixed} with $G$ replaced by $\xi G$, $0\le\xi\le1$, and
+center $(p,\xi q)$. The bounds are uniform in $\xi$ and the solutions
+depend smoothly to the needed order on $\xi$ by contraction.
+At $\xi=0$ the solution has $b=0$.
+All starting points lie in the first graph and each intermediate
+path stays local. Its image under $P^k$ therefore lies in the local
+unstable plaque of $P^k(p,0)$, by invariance of the weak foliation
+and connectedness in a foliation box. Its endpoint is on the graph
+of $G$, as required. This argument avoids applying a long iterate to
+an entire plaque of fixed size.
+
+\subsection*{The primitive and its coefficients}
+Use $\lambda=-u\cdot ds$. It vanishes on the axes and is invariant
+under $S$. Cartan's formula gives
+\[
+ (P^k)^*\lambda=\lambda+dK_k,\qquad
+ K_k(z_0)=\int_0^k\sum_{\alpha,\beta}
+ (1-|\beta|)c_{\alpha\beta}\,a(\tau)^\alpha b(\tau)^\beta
+                 \delta^\beta\,d\tau .
+\]
+Indeed the integrand before substitution is $H-u\cdot\partial_u H$
+along $\Phi^\tau$. The formula holds along the path just constructed
+by commutation, or by summing the primitives for its $k$ individual
+steps. The primitive on the first graph is $F-u\cdot\nabla F$ and
+that on the second is $-G$. Since $K_k(p,0)=0$, putting
+$u_0=\delta b(0)$ and $s_1=\delta a(k)$ gives
+\begin{equation}\label{eq:area}
+ T(P^k p,q)=F(u_0)-u_0\cdot\nabla F(u_0)+K_k(z_0)+G(s_1).
+\end{equation}
+
+Up to error $O((1+k)^C\theta^{Nk})$, this expression is a finite
+sum of $\delta^\gamma$ of degree $|\gamma|<N$ times polynomials in
+$k$. To see this, iterate \eqref{eq:fixed} $N$ times from $(p,q)$.
+The error is bounded by a polynomial times $\theta^{Nk}$ by the
+contraction estimate, including after substitution into \eqref{eq:area}
+since the derivatives there grow at most polynomially in $k$.
+After the negative powers have been eliminated in \eqref{eq:rescale},
+use independent formal variables $\delta_i$ in this polynomial
+calculation. Relations among their exponential values will be imposed
+when grouping coefficients, and every such relation preserves weight.
+At each step replace endpoint functions by Taylor polynomials at
+zero through degree $N$, and discard monomials of degree at least $N$
+in $\delta$. Their errors have the same bound since each argument
+is a polynomially bounded vector times $\delta$ and only finitely
+many steps are used. Integrations of polynomials in $\tau,k$ from
+$0$ to $\tau$ or $\tau$ to $k$ produce polynomials again.
+The coefficient recursion is exact modulo degree $N$: differing
+input paths of order $j$ give right sides differing first at order
+at least $j+1$, by the explicit factors of $\delta$.
+
+Group the result by distinct complex bases $\eta=\mu^\gamma$.
+Thus each contribution is $\eta^k Q_\eta(k)$ for a polynomial
+$Q_\eta$. Terms of modulus below $e^{-B}$ and the error together
+are $o(e^{-Bk})$. Equality \eqref{eq:temporal} implies equality of
+each polynomial for $|\eta|\ge e^{-B}$ on both sides, inserting
+zeros as needed. Indeed, in the difference divide by the largest
+remaining modulus to the $k$th power and the largest power of $k$
+at that modulus. The sum of the resulting leading unit frequencies
+tends to zero. Averaging against each conjugate frequency over the
+first $m$ integers and sending $m$ to infinity kills all other
+frequencies, so every leading coefficient vanishes. Descend through
+the finite list.
+
+Finally evaluate each such polynomial at $k=0$ and send each
+exponential base $\eta$ to $t^{-\log|\eta|}$. This operation on the
+coefficient algebra preserves sums and products through weight $B$,
+including all relations between monomials with the same base.
+No discarded monomial of degree at least $N$ has weight at most $B$.
+In particular the operation is the substitution $\delta\mapsto D$
+and $k\mapsto0$ in the polynomial calculation. It is performed
+\emph{after} extraction of the coefficients from large integer times.
+All endpoint integrals in \eqref{eq:fixed} and the integral in
+\eqref{eq:area} then have length zero, and both polynomial flows at
+the endpoints reduce to the identity. Writing $a,b$ for the
+resulting endpoint vectors gives
+\[
+ a=\nabla F(Db),\qquad b=\nabla G(Da).
+\]
+Equation \eqref{eq:area} becomes $F(Db)-(Da)\cdot b+G(Da)$,
+which is \eqref{eq:stat} with $s=Da$, $u=b$. The substitution has
+the same effect on every conjugate pair, so the conclusion holds in
+real dual coordinates. This proves the lemma.
+\end{proof}
+\section{Recovering the maps on periodic leaves}\label{sec:periodic}
+
+\begin{proposition}\label{prop:leaf}
+At every periodic point, $h$ restricts to smooth diffeomorphisms of the
+strong stable and strong unstable leaves onto the corresponding leaves.
+The same holds for $h^{-1}$.
+\end{proposition}
+
+We prove the proposition using only the stationary values of Lemma~\ref{lem:stat}
+and changes of symplectic coordinates. The difficulty occurs when a weight
+is a sum of smaller weights. The coefficient that detects a new coordinate
+can then also involve the shapes of the plaques. We will match the Taylor
+coefficients of the plaques as we go, before they can interfere with the
+recovery of later coordinates.
+
+\subsection{The information at a single weight}
+
+Take the two normal form charts at corresponding periodic points and put
+$B$ equal to the largest weight in either chart. Choose their finite
+regularity as high as desired, in particular high enough for
+Lemma~\ref{lem:stat} through $B$. Use the additive monoid generated by
+the weights on \emph{both} sides. Only finitely many elements lie in
+$[0,B]$, since the generators are positive. In either chart write $p_b$
+for the stable coordinates of weight $b$, $q_b$ for their dual unstable
+coordinates and $p_{<b},q_{<b}$ for the coordinates of weight less than $b$.
+Missing blocks have dimension zero. The labels $p,q$ range independently
+over neighborhoods of zero on the two axes.
+
+Write $F_{p,b}$ for the sum of Taylor monomials of $F_p(u)$ of weight $b$
+in $u$, giving $u_i$ weight $w_i$. Define $G_{q,b}$ in the same way in
+the variable $s$. Thus
+\[
+ F_{p,b}(u)=p_b\cdot u_b+f_{p,b}(u_{<b}),\qquad
+ G_{q,b}(s)=q_b\cdot s_b+g_{q,b}(s_{<b}),
+\]
+where $f_{p,b},g_{q,b}$ have ordinary degree at least two in the sense
+that they contain no constant or linear terms. We will never differentiate
+a coefficient in the label $p$ or $q$.
+
+\begin{lemma}\label{lem:oneweight}
+At each positive weight $b\le B$ the coefficient of $t^b$ in
+\eqref{eq:stat} is
+\begin{equation}\label{eq:oneweight}
+ R_b+p_b\cdot q_b+f_{p,b}(q_{<b})+g_{q,b}(p_{<b}),
+\end{equation}
+where $R_b$ depends only on the blocks and Taylor terms of weights
+strictly below $b$, evaluated at the same labels.
+\end{lemma}
+
+\begin{proof}
+Use a parameter $\lambda$ to multiply all terms of weights at least $b$
+in both potentials by $\lambda$, leaving the lower terms fixed. Call the
+resulting potentials $F^\lambda,G^\lambda$. The critical equations are
+\[
+ s=D\nabla F^\lambda(Du),\qquad u=\nabla G^\lambda(s).
+\]
+Substitution in the second equation gives a unique formal solution for
+$u$ by successive weights, since every occurrence of $u$ on the right
+after substitution carries a positive power of $t$. In particular the
+constant terms of $D^{-1}s$ and $u$ are the two linear coefficient vectors
+of $F^\lambda$ and $G^\lambda$, respectively. Their blocks below $b$
+are $p_{<b},q_{<b}$, and their blocks at $b$ are $\lambda p_b,\lambda q_b$.
+
+At $\lambda=0$ we obtain $R_b$, since variables of weight at least $b$
+are then absent from the two potentials and their critical coordinates
+are zero. Differentiate the critical value with respect to $\lambda$.
+Stationarity cancels the derivatives of the critical coordinates, leaving
+\[
+ (\partial_\lambda F^\lambda)(Du)+(\partial_\lambda G^\lambda)(s).
+\]
+For the coefficient at $b$, only the terms of weight exactly $b$ contribute,
+and they use just the constant terms of $u$ and $D^{-1}s$. This gives
+$2\lambda p_b\cdot q_b+f_{p,b}(q_{<b})+g_{q,b}(p_{<b})$.
+Integration from zero to one proves \eqref{eq:oneweight}.
+\end{proof}
+
+\begin{remark}[An interaction at weight four]
+To see why $R_b$ matters, consider weights $1,4$ and, writing
+$p=(x,X)$ and $q=(y,Y)$, take
+\[
+ F_p(u)=x u_1+X u_2+a(p)u_1^2,\qquad
+ G_q(s)=y s_1+Y s_2+c(q)s_1^2 .
+\]
+The first coordinates solve $s_1=tx+2at^2u_1$ and
+$u_1=y+2cs_1$. Substitution gives the critical value
+\[
+ t^4XY+\frac{txy+t^2(ay^2+cx^2)}{1-4act^2}.
+\]
+Even if $y=0$, the coefficient at weight four contains
+$4ac^2x^2$ in addition to $XY$. The coefficient at weight two
+allows the simultaneous changes $a\mapsto a+\kappa x^2$ and
+$c\mapsto c-\kappa y^2$. The coordinate changes below implement this
+freedom while accounting for the higher terms that they introduce.
+\end{remark}
+
+\subsection{Changes of coordinates preserving the critical value}
+
+For a polynomial $H(s,u)$ say that its bidegree is $(b,b)$ if each
+monomial has weight $b$ in $s$ and weight $b$ in $u$ separately. In
+particular, for $b>0$ it vanishes on both axes. Its Hamiltonian flow
+\[
+ \dot s=\partial_u H,\qquad \dot u=-\partial_s H
+\]
+preserves the axes as sets. We use only germs near the fixed origin,
+shrinking the neighborhoods if necessary to reach time one.
+
+\begin{lemma}\label{lem:balanced}
+Transport all plaques, including their labels on the axes, by the
+Hamiltonian flow of a polynomial of bidegree $(b,b)$, $0<b\le B$.
+For each fixed pair of original labels the stationary value
+\eqref{eq:stat} is unchanged through weight $B$. The potential terms of weight less than $b$
+are unchanged. If the flow fixes both axes pointwise for all times
+between zero and one, the changes at weight $b$
+at time one are $H(p,u)$ in $F_p$ and $-H(s,q)$ in $G_q$.
+\end{lemma}
+
+\begin{proof}
+Denote the transported potentials by $F^\tau,G^\tau$, normalized to
+vanish at zero. Here $\tau$ denotes flow time and we follow the same
+two plaques. They are still graphs locally by transversality to the
+respective axes. At fixed argument they satisfy
+\begin{equation}\label{eq:graphflow}
+ \partial_\tau F^\tau(u)=H(\nabla F^\tau(u),u),\qquad
+ \partial_\tau G^\tau(s)=-H(s,\nabla G^\tau(s)).
+\end{equation}
+For instance on $s=\nabla F^\tau(u)$ the material derivative gives
+$\partial_\tau\nabla F^\tau=\partial_u H+\nabla^2 F^\tau\,\partial_s H$,
+the gradient of the first right hand side. The other graph gives the
+second formula, and vanishing on the axes fixes both constants.
+Thus no term of weight less than $b$ changes. At weight $b$ only the
+constant terms of the gradients enter on the right, which proves the
+claim when the labels are fixed.
+
+At the formal critical point put $a=\nabla F^\tau(Du)$, so $s=Da$ and
+$u=\nabla G^\tau(s)$. By stationarity and \eqref{eq:graphflow} the time
+derivative of the critical value is
+\[
+ H(a,Du)-H(Da,u)=t^b H(a,u)-t^b H(a,u)=0.
+\]
+All calculations use only the finite Taylor orders needed through $B$.
+\end{proof}
+
+A linear change $s_b\mapsto Ls_b$, $u_b\mapsto L^{-T}u_b$ also preserves
+the critical value, by direct substitution since it commutes with $D$.
+These changes are made after extracting the stationary values. There is
+no need for them to preserve a normal form for the return map.
+
+\subsection{Matching the two families}
+
+\begin{proof}[Proof of Proposition~\ref{prop:leaf}]
+Write $p'=h_s(p)$ and $q'=h_u(q)$ in the current coordinates on the
+second side, and put primes on its potentials. The labels on the second
+side change with the coordinates. Initially the coefficients of the two
+stationary values agree through $B$ by Lemma~\ref{lem:stat}. The preceding
+changes preserve this agreement.
+
+Proceed in increasing order over the positive monoid elements $b\le B$.
+Suppose all lower blocks have been identified, that $p'_{<b}=p_{<b}$
+and $q'_{<b}=q_{<b}$, and that the two families of potential terms agree
+at every weight below $b$ for every pair of corresponding labels. This
+is vacuous at the first step. In \eqref{eq:oneweight} the two $R_b$ agree,
+so
+\begin{equation}\label{eq:compareweight}
+ p_b\cdot q_b+f_{p,b}(q_{<b})+g_{q,b}(p_{<b})
+ =
+ p'_b\cdot q'_b+f'_{p',b}(q_{<b})+g'_{q',b}(p_{<b}).
+\end{equation}
+
+\emph{Identify the linear pairing.}
+Restrict both labels to have all lower coordinates zero. Since the
+two axis maps are homeomorphisms of germs and preserve the lower
+coordinates, the corresponding restricted labels also range over
+neighborhoods in the two restricted target axes. We get
+\[
+ p_b\cdot q_b=p'_b\cdot q'_b.
+\]
+Any linear relation among the $p_b$ gives the same relation among the
+$p'_b$ by pairing with all $q'_b$. The converse follows by reversing
+the roles. Consequently the two blocks have equal dimension and an
+invertible linear map carries $p_b$ to $p'_b$ for all restricted labels.
+The inverse transpose carries $q_b$ to $q'_b$. This includes the case
+of a zero block. Make the dual linear change on the second side so that
+$p'_b=p_b$ when $p_{<b}=0$ and $q'_b=q_b$ when $q_{<b}=0$.
+
+\emph{Identify the coordinates for unrestricted labels.}
+In \eqref{eq:compareweight} let only $q_{<b}$ vanish. Then
+\[
+ (p'_b-p_b)\cdot q_b=g_{q,b}(p_{<b})-g'_{q',b}(p_{<b}).
+\]
+Choose finitely many such $q$ with $q_b$ forming a basis. The right hand
+sides show that $p'_b-p_b=U(p_{<b})$ for a vector polynomial of weight $b$
+with no constant or linear terms. Interchanging the roles gives
+$q'_b-q_b=V(q_{<b})$ of the same kind. Apply successively on the second
+side the time-one maps for
+\[
+ -U(s_{<b})\cdot u_b,\qquad s_b\cdot V(u_{<b}).
+\]
+On the stable axis the first subtracts $U$ from the $b$-block and fixes
+all other coordinates. It fixes the unstable axis pointwise because
+$dU(0)=0$. The second acts analogously on the unstable axis, subtracting
+$V$. The opposite graph terms can change as well. By
+\eqref{eq:graphflow}, at weight $b$ the first shear adds
+$U(s_{<b})\cdot q'_b$ to the second graph potential $G'$, with
+$q'_b$ taken before subtracting $V$. The second shear adds
+$p_b\cdot V(u_{<b})$ to $F'$, with $p_b$ already corrected.
+By Lemma~\ref{lem:balanced} the lower terms are undisturbed.
+We now have $p'_b=p_b$ and $q'_b=q_b$ for all labels.
+
+\emph{Identify the nonlinear terms.}
+In the new coordinates the remaining equality reads
+\[
+ f_{p,b}(q_{<b})-f'_{p',b}(q_{<b})
+ =
+ g'_{q',b}(p_{<b})-g_{q,b}(p_{<b}).
+\]
+The common value depends only on $p_{<b},q_{<b}$. It is a polynomial
+$H(p_{<b},q_{<b})$ of bidegree $(b,b)$, with ordinary degree at least
+two in each group in every monomial. Indeed the left side belongs for
+each $p$ to a fixed finite-dimensional polynomial space in $q_{<b}$.
+Evaluations at finitely many points of the open set of lower $q$-coordinates
+span the dual of that space. At each such point the right side gives a
+polynomial of weight $b$ in $p_{<b}$ with no terms of degree below two.
+This proves the assertion even for arbitrary dependence of the original
+plaques on their labels. The flow of $H(s_{<b},u_{<b})$ fixes both axes
+pointwise. By Lemma~\ref{lem:balanced} its time-one map on the second
+side adds $H(p_{<b},u_{<b})$ to the primed $F$ term at weight $b$ and
+subtracts $H(s_{<b},q_{<b})$ from the primed $G$ term there. This closes
+the induction.
+
+After finitely many steps the two axis maps are identities in the
+resulting coordinates. In particular each map and its inverse have the
+chosen finite regularity near the periodic point. The passage between
+the axes and the strong plaques in Section~\ref{sec:local} preserves
+this regularity. For each order separately, forward iteration by the
+period takes any given stable leaf point and a neighborhood in its
+leaf into this local plaque. The conjugacy identity transports the
+regularity back to that neighborhood. Use backward iteration on the
+unstable leaf. As the order was arbitrary, the restrictions and their
+inverses are smooth on the full strong leaves.
+\end{proof}
+\section{Uniform estimates and global regularity}\label{sec:global}
+
+We now prove Theorem~\ref{thm:main}. Proposition~\ref{prop:leaf} gives
+smoothness on individual periodic leaves. The estimates below use a
+fixed time of the flow, independent of all periods. In particular, the
+sizes and derivatives of the normal form charts need no uniform bounds.
+
+\subsection{Plaque coordinates}
+Use the strong stable foliation first. Write $e_x$ for a parametrization
+of a plaque centered at $x$ by a ball about zero in $E^s_x$, with
+$De_x(0)$ the inclusion. Take graphs in exponential coordinates over
+$E^s_x$ along the complementary flow and unstable directions. Write
+$e'_y$ for the analogous charts in the target. We use a common positive
+radius in each manifold, bounds for every fixed order of plaque
+derivatives and continuity of the charts in each finite $C^k$ topology
+in local continuous frames. The inverse charts on the plaques are
+restrictions of smooth coordinate projections with uniform derivative
+bounds.
+
+We recall why the uniformity here follows from the stable manifold
+construction (see also \cite[Theorem~6.1.1]{FH} for the local
+manifolds). Equip the splitting with a continuous orthogonal metric
+giving the flow generator unit length. For a sufficiently large fixed
+time, the local maps along a forward orbit in exponential coordinates
+have the form
+\[
+ (s_j,v_j)\longmapsto
+ (L_j s_j,M_j v_j)+R_j(s_j,v_j),\qquad
+ \|L_j\|\le a<1,\qquad \|M_j^{-1}\|\le 1,
+\]
+where $v_j$ is in the complementary directions, $R_j$ vanishes to
+second order and the smooth maps have uniform derivative bounds on a
+common ball. Fix $a<\lambda<1$. In the space of sequences
+$z_j=(s_j,v_j)$, $j\ge0$, with norm
+$\sup_j\lambda^{-j}|z_j|$, the linear map
+\[
+ z\longmapsto\big(s_0,(z_{j+1}-(L_j s_j,M_j v_j))_{j\ge0}\big)
+\]
+has uniformly bounded inverse, by forward summation in $s$ and
+backward summation from infinity in $v$. The geometric series have
+ratios at most $a/\lambda$ and $\lambda$, respectively. The map
+$z\mapsto(R_j(z_j))_j$ is smooth on a small ball of this space with
+uniform bounds at each order, by the componentwise derivative formula
+and $\lambda^{mj}\le\lambda^j$ for $m\ge1$. Its derivative is
+uniformly small there. Thus prescribing $s_0$ and solving the orbit
+equations gives a smooth graph $v_0=v_0(s_0)$ with uniform bounds
+on a common ball, by contraction and implicit differentiation.
+These graphs are local strong stable plaques by exponential convergence
+and local uniqueness. Continuity in $C^1$ and the uniform higher
+bounds give continuity in each finite order on a smaller ball by
+compactness. The argument with reversed time gives the unstable charts.
+
+The conjugacy sends strong stable leaves to strong stable leaves by
+the convergence characterization and uniform continuity in both
+directions. On a fixed sufficiently small closed ball $D_r$ define
+\[
+ H_x=(e'_{h(x)})^{-1}\circ h\circ e_x .
+\]
+All maps are defined on slightly larger balls and have a common
+modulus of continuity $\omega$ on $D_r$. Indeed, uniform continuity
+puts the image of each such disk in a small foliation box. Its paths
+stay in a single plaque since the intersection of a leaf with the box
+has at most countably many transverse coordinates. Shrinking the disks
+uniformly then puts their images in the centered target charts, where
+the coordinate projections are uniformly Lipschitz.
+
+\subsection{Bounds independent of the orbit}
+Fix $T>0$ large and, if necessary, decrease $r$ so that
+\[
+ A_x=e_{\varphi^T x}^{-1}\circ\varphi^T\circ e_x,\qquad
+ \sup_{x,D_r}\|DA_x\|\le\theta<1 .
+\]
+This is possible by contraction at the centers and uniform control
+of the charts. In particular $A_x(D_r)\subset D_{\theta r}$.
+Writing
+\[
+ B_x=(e'_{h(x)})^{-1}\circ{\varphi'}^{-T}
+                  \circ e'_{h(\varphi^T x)},
+ \qquad H_x=B_x\circ H_{\varphi^T x}\circ A_x ,
+\]
+we need $B_x$ only near the arguments in this identity. For fixed
+$T$ it is defined on a uniform neighborhood of zero, by reducing
+the target radius for its input and then $r$. All derivatives of $A_x$
+and $B_x$ of each fixed order are uniformly bounded there. Let $L$
+bound $\|DB_x\|$. Choose any integer $k\ge2$ large enough that
+$L\theta^k<1/2$.
+
+For one periodic orbit $\mathcal O$ put
+\[
+ M_i=\sup_{x\in\mathcal O,\ s\in D_r}\|D^iH_x(s)\|
+ \qquad(1\le i\le k).
+\]
+These numbers are finite. Indeed, on a short time interval about a
+point of the orbit, flow the centered plaques back to its strong stable
+leaf. After decreasing the interval, the resulting disks lie in a
+larger compact plaque there, where smoothness follows from
+Proposition~\ref{prop:leaf}. The time maps and plaque coordinate
+changes have bounded derivatives on these disks. A finite cover of
+$\mathcal O$ suffices. The resulting bounds may depend on $\mathcal O$.
+
+In the order-$k$ chain rule the only term involving $D^kH_{\varphi^T x}$
+has one factor $DB_x$ and $k$ factors $DA_x$. Since
+$\varphi^T x\in\mathcal O$, taking suprema gives
+\begin{equation}\label{eq:uniform-chain}
+ M_k\le L\theta^k M_k+
+ C_k\sum_{(i_1,\ldots,i_m)}
+                   M_{i_1}\cdots M_{i_m},
+\end{equation}
+where the finite sum has $1\le i_j<k$ and $\sum_j i_j\le k$.
+The constant and list of terms are independent of the orbit.
+
+Suppose $M_k$ tends to infinity along a sequence of orbits.
+For $0<\delta<r/2$ and $1\le i<k$, Taylor's formula gives
+\[
+ M_i\le C_{k,d}\delta^{-i}
+                 \big(\omega(\delta)+\delta^k M_k\big).
+\]
+Indeed, at any point $s\in D_r$ subtract $H_x(s)$ and take the
+Taylor polynomial through order $k-1$. On the ball of radius
+$\delta/2$ about $(1-\delta/(2r))s$, contained in
+$D_r\cap D_\delta(s)$, this polynomial is bounded by the expression
+in parentheses up to a fixed factor. Rescale by $\delta$. The
+derivatives at the rescaled base point are bounded by a constant
+times the supremum on that ball by equivalence of polynomial norms,
+uniformly since the rescaled center is at distance at most $1/2$.
+Set $\delta=c M_k^{-1/k}$ for any fixed $c>0$. Then
+\[
+ \limsup \frac{M_i}{M_k^{i/k}}\le C_{k,d}c^{k-i}.
+\]
+Letting $c$ decrease to zero shows that each product in
+\eqref{eq:uniform-chain} is $o(M_k)$, contradicting $L\theta^k<1/2$.
+This bounds $M_k$ over all periodic orbits. Since $k$ can be arbitrarily
+large, the same Taylor estimate gives uniform bounds at every order.
+
+\subsection{Completion of the proof}
+The smooth invariant contact volume has full support. Recurrence and
+the Anosov closing lemma \cite[Theorem~5.3.10]{FH} therefore give
+dense periodic points. In local continuous frames, $H_{x_j}$ converges
+uniformly to $H_x$ when periodic centers $x_j$ tend to $x$. The
+order-$(k+1)$ bounds give compactness in $C^k$ on the smaller disk
+$D_{r/2}$. Uniqueness of the continuous limit gives the same uniform
+$C^k$ bounds there for every $x$. This holds for every $k$, and
+reversing time gives the result on strong unstable plaques.
+
+Parametrizing weak stable plaques by $(s,t)\mapsto\varphi^t e_x(s)$
+for small $s,t$, we have
+$h(\varphi^t e_x(s))={\varphi'}^t e'_{h(x)}(H_x(s))$.
+Thus $h$ is uniformly smooth on weak stable plaques as well.
+The weak stable and strong unstable foliations are continuous,
+transverse and have uniformly smooth plaques. Applying Journ\'e's
+regularity lemma \cite[Theorem, p.~187]{J} to local coordinate
+components gives smoothness of $h$. The same argument applies to
+$h^{-1}$.
+
+Finally $h$ carries the flow generator to the target generator and
+its differential takes each strong bundle to its counterpart. Each
+contact form takes value one on its generator and annihilates the
+strong bundles by invariance and contraction. These subspaces span
+the tangent space together with the generator, so $h^*\alpha'=\alpha$.
+This proves Theorem~\ref{thm:main}. \hfill$\square$
+\section{Marked lengths, Liouville currents and volume}\label{sec:application}
+
+For a closed Riemannian manifold $(N,g)$ of negative curvature and
+dimension $n$, let $\pi$ be the footpoint projection of the unit tangent
+bundle $SN$ and let $\alpha_g(v)(Z)=g(v,d\pi(Z))$ be its canonical contact
+form. The space of oriented geodesics of the universal cover carries the
+reduced symplectic form $\Omega_g$, whose pullback to $S\widetilde N$ is
+$d\alpha_g$. The \emph{Liouville current} of $g$ is the measure
+$|\Omega_g^{n-1}|/(n-1)!$ on this space. A conjugacy is \emph{strict
+contact} if it preserves the contact forms. It \emph{respects the marking}
+given by an isomorphism $\Psi$ of fundamental groups if it has a
+$\Psi$-equivariant lift to the unit tangent bundles of the universal
+covers.
+
+\begin{corollary}\label{cor:mls}
+Let $(N,g)$ and $(N',g')$ be closed connected smooth Riemannian
+manifolds of strictly negative sectional curvature and dimension
+$n\ge2$. Suppose an isomorphism $\Psi:\pi_1(N)\to\pi_1(N')$ satisfies
+\[
+ \ell_{g'}(\Psi\gamma)=\ell_g(\gamma)
+ \qquad\text{for every nontrivial }\gamma\in\pi_1(N),
+\]
+where $\ell$ is the length of the closed geodesic in the indicated
+free homotopy class, counting iterates.
+Then the unit speed geodesic flows admit a smooth strict contact
+conjugacy respecting the marking. On the spaces of oriented geodesics
+of the universal covers, the map on endpoint pairs induced by $\Psi$
+is a smooth symplectomorphism for the canonical reduced forms.
+It carries the full Liouville current of $g$ to that of $g'$.
+In particular
+$\operatorname{Vol}_g(N)=\operatorname{Vol}_{g'}(N')$.
+\end{corollary}
+
+Here smoothness on the geodesic spaces refers to their quotient
+smooth structures. No differentiability of the boundary map in
+visual sphere coordinates is assumed. Hamenst\"adt
+\cite[Theorem~A]{Ha99} obtained volume equality assuming a $C^1$
+Anosov splitting on one side. The application here does not require
+this hypothesis and makes no claim of an isometry of the bases.
+
+\begin{proof}
+Write $g^t,{g'}^t$ for the geodesic flows. We recall the marked
+conjugacy construction \cite{Ha92} to specify the lift used below.
+The manifolds are aspherical, so the marking is realized by a
+homotopy equivalence, which together with a homotopy inverse may be
+chosen smooth. An equivariant lift is a quasi-isometry and induces
+a boundary homeomorphism $f:\partial\widetilde N\to\partial\widetilde N'$
+intertwining deck actions by $\Psi$. The classical geodesic orbit
+equivalence has a lift
+$F:S\widetilde N\to S\widetilde N'$ carrying each oriented line with
+endpoints $(\xi_-,\xi_+)$ onto the line with endpoints
+$(f\xi_-,f\xi_+)$, preserving the direction. We use the
+$\Psi$-equivariant version with H\"older quotient map, as in
+\cite[Construction~2.1, Theorem~2.38 and \S2.3.2]{Butt}.
+Indeed the initial projection to the indicated line is equivariant
+and the averaging in that construction only shifts points along it.
+The length ratio bounds there can both be taken equal to one.
+Only existence is used, with no need for the uniform geometric
+estimates of Proposition~2.41 of that paper.
+
+Alternatively, given the continuous marked orbit equivalence from
+the projection and averaging construction, one may obtain the
+H\"older property by \cite[Theorem~7.3.3]{FH}. Approximate on the
+quotient within the injectivity radius and lift the short homotopy
+from the original equivariant lift. The new lift is equivariant and
+uniformly close to the original one. Along each lifted orbit its
+projection to the base stays a bounded distance from the original
+parametrized line in both time directions. It therefore has the same
+ordered ideal endpoints. In particular this replacement preserves
+the marking.
+
+For clarity, write $F(g^t v)={g'}^{t+c(t,v)}F(v)$ on the covers.
+The excess time $c$ is an additive cocycle descending to $SN$.
+For bounded $t$ it is H\"older in $v$ uniformly, by reading time
+differences in smooth flow boxes for short times and using additivity.
+On a lifted closed orbit, $g^T v=\gamma v$ implies
+$ {g'}^{T+c(T,v)}F(v)=(\Psi\gamma)F(v)$, so $c(T,v)=0$ by the marked
+length hypothesis. Thus $c(t,v)=u(g^t v)-u(v)$ for a continuous
+function $u$ on $SN$ by Liv\v{s}ic's theorem. Indeed, with
+$b(v)=\int_0^1 c(s,v)\,ds$, additivity gives
+\[
+ \int_0^t c(1,g^s v)\,ds=c(t,v)+b(g^t v)-b(v).
+\]
+Apply \cite[Theorem~7.2.1]{FH} to $c(1,\cdot)$ and subtract $b$
+from the transfer function. The geodesic flow is transitive by
+recurrence, closing and \cite[Theorem~6.2.11]{FH}.
+Consequently $\widetilde h(v)={g'}^{-u(v)}F(v)$, using the lifted
+$u$, intertwines the flows with their original time. It is bijective
+on each oriented line and on the set of such lines. By equivariance
+it induces a continuous bijection of the compact unit tangent bundles,
+hence a homeomorphism.
+
+The Reeb flows of $\alpha_g$ and $\alpha_{g'}$ are the geodesic flows,
+which are Anosov by negative curvature. By Theorem~\ref{thm:main} the conjugacy is
+smooth with smooth inverse and preserves these forms. This carries
+over to its lift. On $S\widetilde N$ the geodesic action of
+$\mathbb R$ is free and proper since each unit speed geodesic
+minimizes on every interval. The quotient map $q$ to the oriented
+geodesic space is a smooth submersion, and $d\alpha_g$ is basic
+with kernel the flow direction. Thus $q^*\Omega_g=d\alpha_g$ defines
+a symplectic form there, and likewise for $g'$. The map
+$\bar h=f\times f$ on distinct endpoint pairs and its inverse are
+smooth by local sections of the quotient maps. Since
+$q'\widetilde h=\bar h q$, pulling back by $q$ gives
+$\bar h^*\Omega_{g'}=\Omega_g$ by injectivity of submersion pullback.
+In particular the invariant measures
+$|\Omega_g^{n-1}|/(n-1)!$ and $|\Omega_{g'}^{n-1}|/(n-1)!$
+correspond exactly. These are the Liouville currents in our
+convention. The same holds after passage to unoriented geodesics
+since the endpoint map commutes with exchanging the endpoints.
+
+Finally, on $SN$ the density
+$|\alpha_g\wedge(d\alpha_g)^{n-1}|/(n-1)!$ is Riemannian base
+volume times the round area density on each unit sphere. In normal
+coordinates at a base point with $v$ the last coordinate vector,
+$\alpha_g=dx_n$ and $d\alpha_g=\sum_{i<n}dv_i\wedge dx_i$ there.
+Thus the total mass is
+$\operatorname{area}(S^{n-1})\operatorname{Vol}_g(N)$.
+Preservation of the contact form gives equality of these masses
+and hence of the base volumes.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{BLW}
+A.~Banyaga, R.~de la Llave and C.~E.~Wayne,
+Cohomology equations near hyperbolic points and geometric versions
+of Sternberg linearization theorem,
+\emph{J. Geom. Anal.} \textbf{6} (1996), 613--649.
+\href{https://doi.org/10.1007/BF02921624}{doi:10.1007/BF02921624}.
+
+\bibitem{DA}
+I.~D'Ambrosio, Marked length spectrum rigidity holds outside a set
+of infinite codimension, preprint (2026).
+\href{https://zenodo.org/records/25591651}{Zenodo 25591651}.
+
+\bibitem{FO}
+J.~Feldman and D.~Ornstein, Semi-rigidity of horocycle flows over compact
+surfaces of variable negative curvature,
+\emph{Ergodic Theory Dynam. Systems} \textbf{7} (1987), no.~1, 49--72.
+\href{https://doi.org/10.1017/S0143385700003801}{doi:10.1017/S0143385700003801}.
+
+\bibitem{GRH1}
+A.~Gogolev and F.~Rodriguez Hertz,
+Smooth rigidity for higher-dimensional contact Anosov flows,
+\emph{Ukrainian Math. J.} \textbf{75} (2024), 1361--1370.
+\href{https://arxiv.org/abs/2206.06449}{arXiv:2206.06449}.
+
+\bibitem{GRH3}
+A.~Gogolev and F.~Rodriguez Hertz,
+Smooth rigidity for 3-dimensional volume preserving Anosov flows
+and weighted marked length spectrum rigidity.
+\href{https://arxiv.org/abs/2210.02295}{arXiv:2210.02295}.
+
+\bibitem{GRH}
+A.~Gogolev and F.~Rodriguez Hertz,
+Symplecto-rigidity and bootstrap for Anosov symplectomorphisms
+and contact Anosov flows (2026).
+\href{https://arxiv.org/abs/2609.10769}{arXiv:2609.10769}.
+
+\bibitem{Ha93}
+U.~Hamenst\"adt, Regularity of time-preserving conjugacies for contact
+Anosov flows with $C^1$-Anosov splitting,
+\emph{Ergodic Theory Dynam. Systems} \textbf{13} (1993), 65--72.
+
+\bibitem{Butt}
+K.~Butt, Quantitative marked length spectrum rigidity,
+\emph{Geom. Topol.} \textbf{29} (2025), no.~8, 3995--4054.
+\href{https://doi.org/10.2140/gt.2025.29.3995}{doi:10.2140/gt.2025.29.3995}.
+
+\bibitem{FH}
+T.~Fisher and B.~Hasselblatt, \emph{Hyperbolic flows},
+Lecture Notes in Mathematical Sciences, vol.~16,
+Graduate School of Mathematical Sciences, The University of Tokyo, 2018.
+\href{https://www.ms.u-tokyo.ac.jp/publication/docs/lecturenotes16-hasselblatt.pdf}{Lecture notes}.
+
+\bibitem{Ha92}
+U.~Hamenst\"adt, Time-preserving conjugacies of geodesic flows,
+\emph{Ergodic Theory Dynam. Systems} \textbf{12} (1992), no.~1, 67--74.
+
+\bibitem{Ha99}
+U.~Hamenst\"adt, Cocycles, symplectic structures and intersection,
+\emph{Geom. Funct. Anal.} \textbf{9} (1999), no.~1, 90--140.
+\href{https://arxiv.org/abs/dg-ga/9710009}{arXiv:dg-ga/9710009}.
+
+\bibitem{J}
+J.-L.~Journ\'e, A regularity lemma for functions of several variables,
+\emph{Rev. Mat. Iberoamericana} \textbf{4} (1988), no.~2, 187--193.
+\end{thebibliography}
+\end{document}
