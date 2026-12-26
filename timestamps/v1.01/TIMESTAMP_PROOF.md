@@ -1,11 +1,11 @@
-# Cryptographic Timestamp Proof — 284 v1.01 Lean
+# Cryptographic Timestamp Proof — paper_smooth_conjugacy_contact_anosov_flows (v1.01)
 
 This document certifies the exact cryptographic SHA-256 fingerprint(s) of the artifact(s) listed below
 at the stated UTC time(s), using zero-trust, independently verifiable third-party timestamping protocols.
 Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs.
 
 ## Timestamp Status at a Glance
-- **Certified Artifact / Version:** `284 v1.01 Lean`
+- **Certified Artifact / Version:** `paper_smooth_conjugacy_contact_anosov_flows (v1.01)`
 - **Proof Package Generated:** `2026-12-26 08:31:14 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `a11d140772326d000d9001b35b7490f5c0e51e5090464b8f65f352428b100325`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-26 08:31:04 UTC** (signed by DigiCert, serial `0xFEA4977381F7204212D97C19A925CE5A`; verified locally with OpenSSL against system CA root bundle)
